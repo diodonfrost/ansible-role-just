@@ -12,3 +12,12 @@
         that:
           - just_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'just_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - just_result.rc == 0
+          - lookup('env', 'just_version') in just_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'just_version') != "latest"
