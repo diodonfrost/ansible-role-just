@@ -1,4 +1,5 @@
 ---
-- hosts: localhost
+- name: Test just role
+  hosts: localhost
   roles:
     - diodonfrost.just
