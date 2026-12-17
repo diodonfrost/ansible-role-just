@@ -3,3 +3,4 @@
   hosts: all
   roles:
     - role: diodonfrost.just
+      just_version: "{{ lookup('env', 'just_version') | default('latest', true) }}"

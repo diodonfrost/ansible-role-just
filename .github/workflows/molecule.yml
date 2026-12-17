@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.image }}
+    name: ${{ matrix.image }} just ${{ matrix.just_version }}
     runs-on: ubuntu-latest
     env:
       docker_namespace: ghcr.io/diodonfrost
@@ -28,6 +28,11 @@ jobs:
           - opensuse:16.0
           - archlinux:latest
           - alpine:latest
+        just_version:
+          - 1.59.0
+        include:
+          - image: ubuntu:26.04
+            just_version: latest
 
     steps:
       - name: Checkout repository
@@ -48,9 +53,11 @@ jobs:
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          just_version: ${{ matrix.just_version }}
 
       - name: Test Ansible role with check_mode enable
         run: molecule check
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          just_version: ${{ matrix.just_version }}
