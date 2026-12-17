@@ -13,7 +13,7 @@ All variables are defined in `defaults/main.yml` and may be overridden at play o
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `just_install_method` | `package` | How to install `just`. Set to `package` to use the OS package manager, or `binary` to download the release archive from GitHub (Linux/macOS only). |
+| `just_install_method` | `binary` | How to install `just`. Set to `package` to use the OS package manager, or `binary` to download the release archive from GitHub (Linux/macOS only). |
 | `just_version` | `latest` | Version to install when `just_install_method: binary`. `latest` queries the GitHub releases API; otherwise provide a tag such as `1.36.0`. Ignored for `package` installs. |
 | `just_package_name` | OS-specific (`just`, or `Casey.Just` on Windows) | Package name passed to the target's package manager. |
 | `just_pkg_url` | OS-specific | Full URL of the tarball to download when `just_install_method: binary`. Templated from `just_version` and the host's architecture; override only to mirror releases or pin to a custom build. |
@@ -24,17 +24,19 @@ Architecture detection for binary installs uses a map (`_just_arch` in `vars/mai
 Dependencies
 ------------
 
-None. The role has no hard dependencies on other Galaxy roles or collections. The Molecule test scenarios use `diodonfrost.update_package_manager_cache` and `ansible.windows` to prepare test hosts, but those are not required when consuming the role.
+The role has no dependencies on other Galaxy roles. The `package` method needs the `community.general` collection on Alpine, Arch Linux, openSUSE, macOS and the BSDs, and `ansible.windows` on Windows; both are listed in `requirements.yml`. The Molecule test scenarios also use `diodonfrost.update_package_manager_cache` to prepare test hosts.
 
 Example Playbook
 ----------------
 
-Install `just` from the OS package manager (default):
+Install `just` from the OS package manager:
 
 ```yaml
 - hosts: servers
   roles:
     - role: diodonfrost.just
+      vars:
+        just_install_method: package
 ```
 
 Install a specific version from upstream release tarballs (Linux/macOS):
