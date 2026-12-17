@@ -1,7 +1,13 @@
 ---
 # vars file for just in Linux system
 _just_package_name: just
+_just_target_map:
+  x86_64: x86_64-unknown-linux-musl
+  amd64: x86_64-unknown-linux-musl
+  aarch64: aarch64-unknown-linux-musl
+  arm64: aarch64-unknown-linux-musl
+  armv7l: armv7-unknown-linux-musleabihf
+  armv6l: arm-unknown-linux-musleabihf
 _just_pkg_url: >-
-  https://github.com/casey/just/releases/download/{{ _just_version }}/just-{{ _just_version }}-{{
-  _just_arch[ansible_facts['architecture']] | default('x86_64') }}-unknown-linux-musl.tar.gz
+  https://github.com/casey/just/releases/download/{{ _just_version }}/just-{{ _just_version }}-{{ _just_target_map[ansible_facts['architecture']] }}.tar.gz
 _just_default_path: /usr/local/bin/

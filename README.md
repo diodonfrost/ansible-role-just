@@ -19,7 +19,7 @@ All variables are defined in `defaults/main.yml` and may be overridden at play o
 | `just_pkg_url` | OS-specific | Full URL of the tarball to download when `just_install_method: binary`. Templated from `just_version` and the host's architecture; override only to mirror releases or pin to a custom build. |
 | `just_path` | `/usr/local/bin/` on Linux/macOS | Directory where the `just` binary is extracted when `just_install_method: binary`. |
 
-Architecture detection for binary installs uses a map (`_just_arch` in `vars/main.yml`) from Ansible's `architecture` fact to the arch segment used in the GitHub release asset names. `x86_64`, `amd64`, `aarch64`, `armv7l`, `arm`, and `i386` are supported out of the box; unknown values fall back to `x86_64`.
+Architecture detection for binary installs uses a map (`_just_target_map` in `vars/Linux.yml` and `vars/Darwin.yml`) from Ansible's `architecture` fact to the target used in the GitHub release asset names. `x86_64`, `amd64`, `aarch64`, `arm64`, `armv7l`, and `armv6l` are supported on Linux, `x86_64` and `arm64` on macOS; other values make the role fail.
 
 Dependencies
 ------------
