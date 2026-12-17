@@ -58,7 +58,7 @@ Install the latest release to a user-writable directory:
       vars:
         just_install_method: binary
         just_version: latest
-        just_path: "{{ ansible_env.HOME }}/.local/bin/"
+        just_path: "{{ ansible_facts['user_dir'] }}/.local/bin/"
 ```
 
 Local Testing
