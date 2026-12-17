@@ -36,6 +36,7 @@
   ansible.builtin.unarchive:
     src: "{{ just_pkg_url }}"
     dest: "{{ just_path }}"
+    owner: "{{ ansible_facts['user_id'] }}"
     remote_src: true
     include:
       - just
